@@ -45,28 +45,28 @@ export default function Cards() {
 
   return (
     <div>
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Мои карты</h1>
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">Мои карты</h1>
         <Link
           to="/add-card"
-          className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+          className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors text-center sm:text-left whitespace-nowrap"
         >
           + Добавить карту
         </Link>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {cards.map((card) => (
           <Link
             key={card.id}
             to={`/card/${card.id}`}
-            className="bg-white rounded-lg shadow-md p-6 hover:shadow-lg transition-shadow"
+            className="bg-white rounded-lg shadow-md p-4 sm:p-6 hover:shadow-lg transition-shadow"
           >
-            <h2 className="text-xl font-semibold text-gray-900 mb-2">
+            <h2 className="text-lg sm:text-xl font-semibold text-gray-900 mb-2">
               {card.name || 'Без названия'}
             </h2>
-            <p className="text-gray-600 text-sm mb-4">
-              {card.code ? `Код: ${card.code.substring(0, 20)}...` : 'Нет кода'}
+            <p className="text-gray-600 text-sm mb-4 break-words">
+              {card.code ? `Код: ${card.code.substring(0, 20)}${card.code.length > 20 ? '...' : ''}` : 'Нет кода'}
             </p>
             <div className="text-sm text-gray-500">
               {card.type === 'barcode' ? 'Штрих-код' : 'QR-код'}

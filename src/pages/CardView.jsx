@@ -33,8 +33,11 @@ export default function CardView() {
     } else if (card && card.type === 'qrcode' && qrcodeRef.current) {
       const ctx = qrcodeRef.current.getContext('2d')
       ctx.clearRect(0, 0, qrcodeRef.current.width, qrcodeRef.current.height)
+      // Адаптивный размер QR-кода для мобильных устройств
+      const isMobile = window.innerWidth < 640
+      const qrSize = isMobile ? 250 : 300
       QRCode.toCanvas(qrcodeRef.current, card.code, {
-        width: 300,
+        width: qrSize,
         margin: 2
       }).catch(error => {
         console.error('Ошибка генерации QR-кода:', error)
@@ -84,52 +87,52 @@ export default function CardView() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <div className="mb-6">
+      <div className="mb-4 sm:mb-6">
         <Link
           to="/cards"
-          className="text-blue-600 hover:text-blue-700 font-medium"
+          className="text-blue-600 hover:text-blue-700 font-medium text-sm sm:text-base"
         >
           ← Назад к списку карт
         </Link>
       </div>
 
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <div className="flex justify-between items-start mb-6">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">
+      <div className="bg-white rounded-lg shadow-md p-4 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start gap-4 mb-4 sm:mb-6">
+          <div className="flex-1">
+            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
               {card.name || 'Без названия'}
             </h1>
-            <p className="text-gray-600">
+            <p className="text-gray-600 text-sm sm:text-base">
               {card.type === 'barcode' ? 'Штрих-код' : 'QR-код'}
             </p>
           </div>
-          <div className="flex space-x-2">
+          <div className="flex flex-col sm:flex-row gap-2 sm:space-x-2">
             <Link
               to={`/card/${id}/edit`}
-              className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+              className="bg-blue-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors text-center text-sm sm:text-base"
             >
               Редактировать
             </Link>
             <button
               onClick={handleDelete}
-              className="bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors"
+              className="bg-red-600 text-white px-4 py-2 rounded-lg font-medium hover:bg-red-700 transition-colors text-sm sm:text-base"
             >
               Удалить
             </button>
           </div>
         </div>
 
-        <div className="bg-gray-50 rounded-lg p-8 flex justify-center items-center min-h-[300px]">
+        <div className="bg-gray-50 rounded-lg p-4 sm:p-8 flex justify-center items-center min-h-[250px] sm:min-h-[300px] overflow-hidden">
           {card.type === 'barcode' ? (
             <svg ref={barcodeRef} className="max-w-full h-auto" />
           ) : (
-            <canvas ref={qrcodeRef} />
+            <canvas ref={qrcodeRef} className="max-w-full h-auto" />
           )}
         </div>
 
-        <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-          <p className="text-sm text-gray-600 mb-1">Код карты:</p>
-          <p className="text-lg font-mono text-gray-900 break-all">{card.code}</p>
+        <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-gray-50 rounded-lg">
+          <p className="text-xs sm:text-sm text-gray-600 mb-1">Код карты:</p>
+          <p className="text-sm sm:text-lg font-mono text-gray-900 break-all">{card.code}</p>
         </div>
       </div>
     </div>
