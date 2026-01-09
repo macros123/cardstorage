@@ -33,8 +33,8 @@ export default function Layout({ children }) {
                     : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >
-                <span className="hidden sm:inline">Мои карты</span>
-                <span className="sm:hidden">Карты</span>
+                <span>Мои карты</span>
+
               </Link>
               <Link
                 to="/add-card"
@@ -44,8 +44,7 @@ export default function Layout({ children }) {
                     : 'text-gray-700 hover:bg-gray-100'
                 }`}
               >
-                <span className="hidden sm:inline">+ Добавить карту</span>
-                <span className="sm:hidden">+</span>
+                <span>+ Добавить карту</span>
               </Link>
             </div>
           </div>
