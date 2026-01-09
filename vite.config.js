@@ -54,15 +54,24 @@ export default defineConfig({
             }
           },
           {
-            urlPattern: ({ request }) => request.destination === 'document',
+            urlPattern: ({ request, url }) => {
+              // Обрабатываем все навигационные запросы (HTML документы)
+              // Исключаем статические файлы и служебные файлы
+              const isStaticFile = url.pathname.match(/\.(js|css|png|jpg|jpeg|svg|gif|webp|ico|json|webmanifest|woff|woff2|ttf|eot)$/i)
+              const isServiceWorker = url.pathname.match(/(sw|workbox|registerSW)\.js$/i)
+              return request.mode === 'navigate' && !isStaticFile && !isServiceWorker
+            },
             handler: 'NetworkFirst',
             options: {
               cacheName: 'pages-cache',
               expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 60 * 60 * 24 // 1 день
+                maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24 * 7 // 7 дней
               },
-              networkTimeoutSeconds: 3
+              networkTimeoutSeconds: 1,
+              cacheableResponse: {
+                statuses: [0, 200]
+              }
             }
           }
         ]
