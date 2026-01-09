@@ -2,12 +2,20 @@
   RewriteEngine On
   RewriteBase /
   
-  # Не перенаправлять реальные файлы и директории
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
+  # Обработка запросов к реальным файлам и директориям
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
   
-  # Перенаправлять все остальное на index.html
-  RewriteRule . /index.html [L]
+  # Исключить запросы к API и служебным файлам
+  RewriteCond %{REQUEST_URI} !^/api/
+  RewriteCond %{REQUEST_URI} !^/sw.js$
+  RewriteCond %{REQUEST_URI} !^/registerSW.js$
+  RewriteCond %{REQUEST_URI} !^/manifest.webmanifest$
+  RewriteCond %{REQUEST_URI} !^/workbox-.*\.js$
+  
+  # Перенаправлять все остальное на index.html для SPA роутинга
+  RewriteRule ^ /index.html [L]
 </IfModule>
 
 # Кэширование для статических ресурсов
