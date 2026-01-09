@@ -13,6 +13,9 @@ export default defineConfig({
         short_name: 'Карты',
         description: 'Приложение для хранения дисконтных карт',
         theme_color: '#ffffff',
+        start_url: '/cards',
+        scope: '/',
+        display: 'standalone',
         icons: [
           {
             src: 'pwa-128x128.png',
